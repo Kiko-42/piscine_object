@@ -7,14 +7,16 @@ class Worker;
 
 class Tool
 {
+    friend class Worker; // Worker::giveTool()がuserを書き換える
 public:
-    Tool(): numberOfUses(0){};
+    Tool(): numberOfUses(0), user(NULL){};
     virtual ~Tool(){};
 
     virtual void use() = 0;
 protected:
-    Worker *user;
     size_t numberOfUses;
+private:
+    Worker *user;
 };
 
 #endif

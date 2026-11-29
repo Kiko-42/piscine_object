@@ -3,7 +3,7 @@
 
 #include "Tool.hpp"
 
-class Hammer: Tool
+class Hammer: public Tool
 {
 public:
     void use();

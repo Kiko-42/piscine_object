@@ -3,7 +3,7 @@
 
 #include "Tool.hpp"
 
-class Shovel: Tool
+class Shovel: public Tool
 {
 public:
     void use();
