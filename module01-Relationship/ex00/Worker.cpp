@@ -1,15 +1,34 @@
 #include "Worker.hpp"
 #include <algorithm>
+#include <stdexcept>
 
-void Worker::giveTool(Tool *tool)
+void Worker::use(Tool &tool)
 {
-    Worker *prev_user = tool->user;
+    if (tool.user != this)
+    {
+        throw std::runtime_error("This user can't use the tool because the user don't have the tool.このユーザーは指定したtoolを保持していないtoolを保持していないため、使用できない");
+    }
+    tool.use();
+}
+
+void Worker::giveTool(Tool &tool)
+{
+    Worker *prev_user = tool.user;
     if (prev_user)
     {
-        Tools &old = prev_user->tools;
-        old.erase(std::remove(old.begin(), old.end(), tool), old.end());
+        prev_user->removeTool(tool);
     }
-    tools.push_back(tool);
-    tool->user = this;
+    tools.push_back(&tool);
+    tool.user = this;
+}
+
+void Worker::removeTool(Tool &tool)
+{
+    if (tool.user != this)
+    {
+        throw std::runtime_error("This user don't have the tool.このユーザーは指定したtoolを保持していない");
+    }
+    tools.erase(std::remove(tools.begin(), tools.end(), &tool), tools.end());
+    tool.user = NULL;
 }
 

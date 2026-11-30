@@ -11,7 +11,9 @@ class Worker
 public:
     Worker(): coordonnee(), stat(){};
 
-    void giveTool(Tool *tool);
+    void use(Tool &tool);
+    void giveTool(Tool &tool);
+    void removeTool(Tool &tool);
 
 private:
     struct Position
