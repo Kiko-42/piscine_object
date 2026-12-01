@@ -1,13 +1,26 @@
 #include "Worker.hpp"
 #include <algorithm>
+#include <iostream>
 #include <stdexcept>
+
+
+Worker::Worker(): coordonnee(), stat(){};
+
+Worker::~Worker()
+{
+    for (Tools::iterator it=tools.begin();it!=tools.end();it++)
+    {
+        (*it)->user = NULL;
+    }
+};
 
 void Worker::use(Tool &tool)
 {
     if (tool.user != this)
     {
-        throw std::runtime_error("This user can't use the tool because the user don't have the tool.このユーザーは指定したtoolを保持していないtoolを保持していないため、使用できない");
+        throw std::runtime_error("This user can't use the tool because the user don't have the tool.このユーザーは指定したtoolを保持していないため、使用できない");
     }
+    std::cout << "Worker usies tool[" << &tool << "]" << std::endl;
     tool.use();
 }
 

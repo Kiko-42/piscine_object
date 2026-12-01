@@ -9,7 +9,8 @@ typedef std::vector<Tool *> Tools;
 class Worker
 {
 public:
-    Worker(): coordonnee(), stat(){};
+    Worker();
+    ~Worker();
 
     void use(Tool &tool);
     void giveTool(Tool &tool);
