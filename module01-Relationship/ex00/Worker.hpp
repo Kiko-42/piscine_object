@@ -3,8 +3,12 @@
 
 #include "Tool.hpp"
 #include <vector>
+#include <set>
+
+class Workshop;
 
 typedef std::vector<Tool *> Tools;
+typedef std::set<Workshop *> Workshops;
 
 class Worker
 {
@@ -15,7 +19,7 @@ public:
     void use(Tool &tool);
     void giveTool(Tool &tool);
     void removeTool(Tool &tool);
-
+    void work();
 private:
     struct Position
     {
@@ -31,6 +35,7 @@ private:
     Statistic stat;
 
     Tools tools;
+    Workshops workshops;
 };
 
 #endif

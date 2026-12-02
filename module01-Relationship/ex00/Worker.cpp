@@ -45,3 +45,12 @@ void Worker::removeTool(Tool &tool)
     tool.user = NULL;
 }
 
+void Worker::work()
+{
+    if (workshops.empty())
+    {
+        throw std::runtime_error("This worker doesn't belong a Workshop"); //TODO: 英語自信ない
+    }
+    std::cout << "Working..." << std::endl; //TODO: Logとして出力したときに　誰が働いているか　を見れた方が絶対に良さそうだけど、nemeメンバをWorkerに持たせていいだろうか(constructorの必須引数にし、workerのcopyは禁止する)
+}
+
