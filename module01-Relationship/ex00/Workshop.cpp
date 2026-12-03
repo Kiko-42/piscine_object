@@ -1,3 +1,4 @@
+#include "Worker.hpp"
 #include "Workshop.hpp"
 #include <stdexcept>
 
@@ -10,6 +11,7 @@ Workshop::~Workshop()
 void Workshop::registerWorker(Worker &worker)
 {
     workers.insert(&worker);
+    worker.workshops.insert(this);
 }
 
 void Workshop::releaseWorker(Worker &worker)
@@ -18,6 +20,8 @@ void Workshop::releaseWorker(Worker &worker)
     {
         throw std::runtime_error("This worker hasn't been belong to this workshop."); //TODO:英語自信ない
     }
+    worker.workshops.erase(this);
+
 }
 
 void Workshop::executeWorkDay()

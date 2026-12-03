@@ -1,9 +1,9 @@
 #ifndef WORKSHOP_HPP
 #define WORKSHOP_HPP
 
-#include "Worker.hpp"
 #include <set>
 
+class Worker;
 typedef std::set<Worker *> Workers;
 
 class Workshop
