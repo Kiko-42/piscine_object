@@ -47,7 +47,7 @@ void Worker::removeTool(Tool &tool)
 
 void Worker::work()
 {
-    if (workshops.empty())
+    if (workshops.empty()) //TODO: この関数はworkshopsからしか呼ばれないのにこのチェックをするのは不自然じゃないか？やるとしたらvoid work(Workshop &workshop)とかにして、if (workshops.)
     {
         throw std::runtime_error("This worker doesn't belong a Workshop"); //TODO: 英語自信ない
     }
