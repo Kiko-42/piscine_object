@@ -54,3 +54,8 @@ void Worker::work()
     std::cout << "Working..." << std::endl; //TODO: Logとして出力したときに　誰が働いているか　を見れた方が絶対に良さそうだけど、nemeメンバをWorkerに持たせていいだろうか(constructorの必須引数にし、workerのcopyは禁止する)
 }
 
+bool Worker::worksAt(Workshop &workshop) const
+{
+    return workshops.count(&workshop) != 0;
+}
+

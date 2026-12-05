@@ -21,6 +21,7 @@ public:
     void giveTool(Tool &tool);
     void removeTool(Tool &tool);
     void work();
+    bool worksAt(Workshop &workshop) const;
 private:
     struct Position
     {

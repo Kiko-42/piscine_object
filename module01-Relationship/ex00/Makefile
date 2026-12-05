@@ -4,7 +4,7 @@ CXXFLAGS = -Wall -Wextra -Werror -MMD -MP
 CXXFLAGS += -fsanitize=address -g
 # CXXFLAGS += -Wconversion
 
-SRCS = main.cpp Worker.cpp Worker_test.cpp Workshop.cpp Shovel.cpp Hammer.cpp
+SRCS = main.cpp Worker.cpp Worker_test.cpp Workshop.cpp Workshop_test.cpp Shovel.cpp Hammer.cpp
 OBJS = $(SRCS:.cpp=.o)
 DEPS = $(OBJS:.o=.d)
 

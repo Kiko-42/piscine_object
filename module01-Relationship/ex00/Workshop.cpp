@@ -37,3 +37,9 @@ void Workshop::executeWorkDay()
     }
 }
 
+
+bool Workshop::hasWorker(Worker &worker) const
+{
+    return workers.count(&worker) != 0;
+}
+

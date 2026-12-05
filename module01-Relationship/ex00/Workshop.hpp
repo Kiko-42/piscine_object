@@ -15,6 +15,7 @@ public:
     void registerWorker(Worker &worker);
     void releaseWorker(Worker &worker);
     void executeWorkDay();
+    bool hasWorker(Worker &worker) const;
 private:
     Workers workers;
 };

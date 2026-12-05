@@ -1,39 +1,112 @@
+#include "Workshop_test.hpp"
 #include "Worker.hpp"
 #include "Workshop.hpp"
-#include <stdexcept>
+#include <exception>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <algorithm>
 
-
-Workshop::Workshop() {};
-
-Workshop::~Workshop()
+static void check(bool ok, const char *name)
 {
-};
-void Workshop::registerWorker(Worker &worker)
-{
-    workers.insert(&worker);
-    worker.workshops.insert(this);
+    std::cout << (ok ? "[OK] " : "[NG] ") << name << std::endl;
 }
 
-void Workshop::releaseWorker(Worker &worker)
+static bool throwsOnRelease(Workshop &shop, Worker &w)
 {
-    if (!workers.erase(&worker))
-    {
-        throw std::runtime_error("This worker hasn't been belong to this workshop."); //TODO:英語自信ない
+    try {
+        shop.releaseWorker(w);
+    } catch (const std::exception &) {
+        return true;
     }
-    worker.workshops.erase(this);
-
+    return false;
 }
 
-void Workshop::executeWorkDay()
+static int countLinesOfWorkDay(Workshop &workshop)
 {
-    if (workers.empty())
-    {
-        throw std::runtime_error("This workshop hasn't workers"); //TODO: 英語自信ない
+    std::ostringstream sink;
+    std::streambuf *stdoutBuf = std::cout.rdbuf();  // 今の書き込み先（端末）を覚えておく
+    std::cout.rdbuf(sink.rdbuf()); // 書き込み先を sink に替える
+    try {
+        workshop.executeWorkDay();
+    } catch (const std::exception &) {
     }
-
-    for (Workers::const_iterator it=workers.begin();it!=workers.end();it++)
-    {
-        (*it)->work();
-    }
+    std::cout.rdbuf(stdoutBuf); // 端末に戻す
+    std::string out = sink.str();
+    return static_cast<int>(std::count(out.begin(), out.end(), '\n'));
 }
 
+void Workshop_test::runTestWorkshop()
+{
+    testRegisterWorker();
+    testRegisterWorkerAlreadyExist();
+    testReleaseWorker();
+    testReleaseWorkerNotExist();
+    testExecuteWorkDay();
+    testExecuteWorkDayNoWorkers();
+}
+
+void Workshop_test::testRegisterWorker()
+{
+    Workshop shop;
+    Worker a;
+
+    shop.registerWorker(a);
+    check(shop.hasWorker(a), "register: workshop が worker を持つ");
+    check(a.worksAt(shop), "register: worker が workshop に属する");
+}
+
+void Workshop_test::testRegisterWorkerAlreadyExist()
+{
+    Workshop shop;
+    Worker a;
+    bool threw = false;
+
+    shop.registerWorker(a);
+    try {
+        shop.registerWorker(a);
+    } catch (const std::exception &) {
+        threw = true;
+    }
+    check(!threw, "register 2 回: 例外が出ない");
+    check(shop.hasWorker(a), "register 2 回: workshop が worker を持つ");
+    check(a.worksAt(shop), "register 2 回: worker が workshop に属する");
+    check(countLinesOfWorkDay(shop) == 1, "register 2 回: 働くのは 1 回だけ");
+}
+
+void Workshop_test::testReleaseWorker()
+{
+    Workshop shop;
+    Worker a;
+
+    shop.registerWorker(a);
+    shop.releaseWorker(a);
+    check(!shop.hasWorker(a), "release: workshop から worker が消える");
+    check(!a.worksAt(shop), "release: worker が workshop に属さなくなる");
+}
+
+void Workshop_test::testReleaseWorkerNotExist()
+{
+    Workshop shop;
+    Worker a;
+
+    check(throwsOnRelease(shop, a), "release: 登録していない worker は例外");
+}
+
+void Workshop_test::testExecuteWorkDay()
+{
+    Workshop shop;
+    Worker a, b, c;
+
+    shop.registerWorker(a);
+    shop.registerWorker(b);
+    shop.registerWorker(c);
+    check(countLinesOfWorkDay(shop) == 3, "executeWorkDay: 3 人なら 3 行出力");
+}
+
+void Workshop_test::testExecuteWorkDayNoWorkers()
+{
+    Workshop shop;
+
+    check(countLinesOfWorkDay(shop) == 0, "executeWorkDay: 0 人なら出力なし");
+}
