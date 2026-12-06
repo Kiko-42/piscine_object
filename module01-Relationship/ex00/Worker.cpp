@@ -12,6 +12,10 @@ Worker::~Worker()
     {
         (*it)->user = NULL;
     }
+    while (!workshops.empty())
+    {
+        ((*workshops.begin())->releaseWorker(*this));
+    }
 };
 
 void Worker::use(Tool &tool)
