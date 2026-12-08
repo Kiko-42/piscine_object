@@ -4,6 +4,6 @@
 void Hammer::use()
 {
     numberOfUses++;
-    std::cout << "hammer used" << std::endl;
+    std::cout << "Hammer used" << std::endl;
 }
 

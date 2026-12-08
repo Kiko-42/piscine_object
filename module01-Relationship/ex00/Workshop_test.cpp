@@ -44,6 +44,7 @@ void Workshop_test::runTestWorkshop()
     testReleaseWorkerNotExist();
     testExecuteWorkDay();
     testExecuteWorkDayNoWorkers();
+    testWorkshopDestroyedFirst();
 }
 
 void Workshop_test::testRegisterWorker()
@@ -110,3 +111,22 @@ void Workshop_test::testExecuteWorkDayNoWorkers()
 
     check(countLinesOfWorkDay(shop) == 0, "executeWorkDay: 0 人なら出力なし");
 }
+
+void Workshop_test::testWorkshopDestroyedFirst()
+{
+    Worker a;
+    bool threw = false;
+    {
+        Workshop shop;
+
+        shop.registerWorker(a);
+    }
+    try {
+        a.work();
+    } catch (const std::exception &) {
+        threw = true;
+    }
+
+    check(threw, "~Workshop: 先に破棄された workshop に worker は属さない");
+}
+

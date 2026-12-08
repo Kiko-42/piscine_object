@@ -5,6 +5,6 @@
 void Shovel::use()
 {
     numberOfUses++;
-    std::cout << "shovel used" << std::endl;
+    std::cout << "Shovel used" << std::endl;
 }
 

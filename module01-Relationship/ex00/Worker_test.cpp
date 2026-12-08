@@ -2,8 +2,11 @@
 #include "Hammer.hpp"
 #include "Shovel.hpp"
 #include "Worker.hpp"
+#include <algorithm>
 #include <exception>
 #include <iostream>
+#include <sstream>
+#include <string>
 
 static void check(bool ok, const char *name)
 {
@@ -37,6 +40,7 @@ void Worker_test::runWorkerTest()
     testGiveTool();
     testRemoveTool();
     testDestructor();
+    testWorkerDestroyedFirst();
 }
 
 void Worker_test::testUse()
@@ -106,4 +110,29 @@ void Worker_test::testDestructor()
     b.giveTool(h);
     check(!throwsOnUse(b, s), "destructor: 破棄された Worker の shovel を別の Worker に渡せる");
     check(!throwsOnUse(b, h), "destructor: 破棄された Worker の hammer も渡せる");
+}
+
+static int countLinesOfWorkDay(Workshop &workshop)
+{
+    std::ostringstream sink;
+    std::streambuf *stdoutBuf = std::cout.rdbuf();  // 今の書き込み先（端末）を覚えておく
+    std::cout.rdbuf(sink.rdbuf()); // 書き込み先を sink に替える
+    try {
+        workshop.executeWorkDay();
+    } catch (const std::exception &) {
+    }
+    std::cout.rdbuf(stdoutBuf); // 端末に戻す
+    std::string out = sink.str();
+    return static_cast<int>(std::count(out.begin(), out.end(), '\n'));
+}
+
+void Worker_test::testWorkerDestroyedFirst()
+{
+    Workshop shop;
+    {
+        Worker a;
+
+        shop.registerWorker(a);
+    }
+    check(countLinesOfWorkDay(shop) == 0, "~Worker: Workerオブジェクトが破棄されたらworkshopのリストからも破棄される");
 }

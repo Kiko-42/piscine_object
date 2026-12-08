@@ -12,6 +12,7 @@ private:
     static void testReleaseWorkerNotExist();
     static void testExecuteWorkDay();
     static void testExecuteWorkDayNoWorkers();
+    static void testWorkshopDestroyedFirst();
 };
 
 #endif

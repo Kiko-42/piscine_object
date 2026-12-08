@@ -17,7 +17,7 @@ private:
     static void testGiveTool();
     static void testRemoveTool();
     static void testDestructor();
-
+    static void testWorkerDestroyedFirst();
 };
 
 #endif
