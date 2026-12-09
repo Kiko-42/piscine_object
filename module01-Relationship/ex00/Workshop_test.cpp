@@ -24,6 +24,7 @@ void Workshop_test::runTestWorkshop()
     testRegisterWorkerAlreadyExist();
     testReleaseWorker();
     testReleaseWorkerNotExist();
+    testRegisterMultipleWorkshops();
     testExecuteWorkDay();
     testExecuteWorkDayNoWorkers();
     testWorkshopDestroyedFirst();
@@ -74,6 +75,22 @@ void Workshop_test::testReleaseWorkerNotExist()
     Worker a;
 
     check(throwsOnRelease(shop, a), "release: 登録していない worker は例外");
+}
+
+void Workshop_test::testRegisterMultipleWorkshops()
+{
+    Workshop x, y;
+    Worker a;
+
+    x.registerWorker(a);
+    y.registerWorker(a);
+    check(a.worksAt(x), "複数の workshop: worker が 1 つ目に属する");
+    check(a.worksAt(y), "複数の workshop: worker が 2 つ目にも属する");
+    check(x.hasWorker(a), "複数の workshop: 1 つ目が worker を持つ");
+    check(y.hasWorker(a), "複数の workshop: 2 つ目も worker を持つ");
+    x.releaseWorker(a);
+    check(!a.worksAt(x), "複数の workshop: 外した 1 つ目には属さなくなる");
+    check(a.worksAt(y), "複数の workshop: 外していない 2 つ目には属したまま");
 }
 
 void Workshop_test::testExecuteWorkDay()

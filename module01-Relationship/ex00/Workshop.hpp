@@ -16,6 +16,7 @@ public:
     void registerWorker(Worker &worker);
     void releaseWorker(Worker &worker);
     void executeWorkDay();
+
     bool hasWorker(Worker &worker) const;
     size_t countWorkers() const;
 private:

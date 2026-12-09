@@ -14,6 +14,7 @@ private:
     static void testRegisterWorkerAlreadyExist();
     static void testReleaseWorker();
     static void testReleaseWorkerNotExist();
+    static void testRegisterMultipleWorkshops();
     static void testExecuteWorkDay();
     static void testExecuteWorkDayNoWorkers();
     static void testWorkshopDestroyedFirst();
