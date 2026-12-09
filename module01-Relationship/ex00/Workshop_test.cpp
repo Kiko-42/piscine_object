@@ -61,15 +61,15 @@ void Workshop_test::testRegisterWorkerAlreadyExist()
 {
     Workshop shop;
     Worker a;
-    bool threw = false;
+    bool isThrown = false;
 
     shop.registerWorker(a);
     try {
         shop.registerWorker(a);
     } catch (const std::exception &) {
-        threw = true;
+        isThrown = true;
     }
-    check(!threw, "register 2 回: 例外が出ない");
+    check(!isThrown, "register 2 回: 例外が出ない");
     check(shop.hasWorker(a), "register 2 回: workshop が worker を持つ");
     check(a.worksAt(shop), "register 2 回: worker が workshop に属する");
     check(countLinesOfWorkDay(shop) == 1, "register 2 回: 働くのは 1 回だけ");
@@ -115,7 +115,7 @@ void Workshop_test::testExecuteWorkDayNoWorkers()
 void Workshop_test::testWorkshopDestroyedFirst()
 {
     Worker a;
-    bool threw = false;
+    bool isThrown = false;
     {
         Workshop shop;
 
@@ -124,9 +124,9 @@ void Workshop_test::testWorkshopDestroyedFirst()
     try {
         a.work();
     } catch (const std::exception &) {
-        threw = true;
+        isThrown = true;
     }
 
-    check(threw, "~Workshop: 先に破棄された workshop に worker は属さない");
+    check(isThrown, "~Workshop: 先に破棄された workshop に worker は属さない");
 }
 

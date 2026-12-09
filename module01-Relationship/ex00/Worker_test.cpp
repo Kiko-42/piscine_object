@@ -15,12 +15,17 @@ static void check(bool ok, const char *name)
 
 static bool throwsOnUse(Worker &w, Tool &t)
 {
+    std::ostringstream sink;
+    std::streambuf *stdoutBuf = std::cout.rdbuf();  // 今の書き込み先（端末）を覚えておく
+    std::cout.rdbuf(sink.rdbuf()); // 書き込み先を sink に替える
+    bool isThrown = false;
     try {
         w.use(t);
     } catch (const std::exception &) {
-        return true;
+        isThrown = true;
     }
-    return false;
+    std::cout.rdbuf(stdoutBuf);
+    return isThrown;
 }
 
 static bool throwsOnRemove(Worker &w, Tool &t)
