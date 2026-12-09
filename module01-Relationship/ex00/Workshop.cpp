@@ -29,7 +29,7 @@ void Workshop::releaseWorker(Worker &worker)
     std::cout << "Workshop: called releaseWorker()" << std::endl;
     if (!workers.erase(&worker))
     {
-        throw std::runtime_error("This worker hasn't been belong to this workshop."); //TODO:英語自信ない
+        throw std::runtime_error("This worker is not registered in this workshop.");
     }
     worker.workshops.erase(this);
 }
@@ -39,7 +39,7 @@ void Workshop::executeWorkDay()
     std::cout << "Workshop: called executeWorkDay()" << std::endl;
     if (workers.empty())
     {
-        throw std::runtime_error("This workshop hasn't workers"); //TODO: 英語自信ない
+        throw std::runtime_error("This workshop has no workers.");
     }
 
     for (Workers::const_iterator it=workers.begin();it!=workers.end();it++)

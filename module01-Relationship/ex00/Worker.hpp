@@ -3,6 +3,7 @@
 
 #include "Workshop.hpp"
 #include "Tool.hpp"
+#include <iostream>
 #include <vector>
 #include <set>
 
@@ -33,7 +34,7 @@ private:
             std::cout << "Position: called constructor" << std::endl;
         }
         ~Position(){
-            std::cout << "Position: called constructor" << std::endl;
+            std::cout << "Position: called destructor" << std::endl;
         }
         int x, y, z;
     };
@@ -43,7 +44,7 @@ private:
             std::cout << "Statistic: called constructor" << std::endl;
         }
         ~Statistic(){
-            std::cout << "Statistic: called constructor" << std::endl;
+            std::cout << "Statistic: called destructor" << std::endl;
         }
         int level;
         int exp;

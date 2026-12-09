@@ -26,7 +26,7 @@ void Worker::use(Tool &tool)
     std::cout << "Worker: called use()" << std::endl;
     if (tool.user != this)
     {
-        throw std::runtime_error("This user can't use the tool because the user don't have the tool.このユーザーは指定したtoolを保持していないため、使用できない");
+        throw std::runtime_error("This worker cannot use a tool they do not have.");
     }
     std::cout << "Worker uses tool[" << &tool << "]" << std::endl;
     tool.use();
@@ -49,7 +49,7 @@ void Worker::removeTool(Tool &tool)
     std::cout << "Worker: called removeTool()" << std::endl;
     if (tool.user != this)
     {
-        throw std::runtime_error("This user don't have the tool.このユーザーは指定したtoolを保持していない");
+        throw std::runtime_error("This worker does not have the tool.");
     }
     tools.erase(std::remove(tools.begin(), tools.end(), &tool), tools.end());
     tool.user = NULL;
@@ -58,12 +58,12 @@ void Worker::removeTool(Tool &tool)
 void Worker::work()
 {
     std::cout << "Worker: called work()" << std::endl;
-    if (workshops.empty()) //TODO: この関数はworkshopsからしか呼ばれないのにこのチェックをするのは不自然じゃないか？やるとしたらvoid work(Workshop &workshop)とかにして、if (workshops.)
+    if (workshops.empty())
     {
-        throw std::runtime_error("This worker doesn't belong a Workshop"); //TODO: 英語自信ない
+        throw std::runtime_error("This worker is not registered in any workshop.");
     }
     stat.exp++;
-    std::cout << "Working..." << std::endl; //TODO: Logとして出力したときに　誰が働いているか　を見れた方が絶対に良さそうだけど、nemeメンバをWorkerに持たせていいだろうか(constructorの必須引数にし、workerのcopyは禁止する)
+    std::cout << "Working..." << std::endl;
 }
 
 bool Worker::worksAt(Workshop &workshop) const
