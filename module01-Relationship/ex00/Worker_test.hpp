@@ -2,7 +2,10 @@
 #define WORKER_TEST_HPP
 
 #include "Tool.hpp"
+#include <ostream>
 #include <vector>
+
+extern std::ostream testOut;
 
 typedef std::vector<Tool *> Tools;
 

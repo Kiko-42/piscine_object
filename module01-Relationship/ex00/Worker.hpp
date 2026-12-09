@@ -22,13 +22,29 @@ public:
     void removeTool(Tool &tool);
     void work();
     bool worksAt(Workshop &workshop) const;
+    int getExp() const;
 private:
+    Worker(const Worker&);
+    Worker& operator=(const Worker&);
+
     struct Position
     {
+        Position(): x(0), y(0), z(0) {
+            std::cout << "Position: called constructor" << std::endl;
+        }
+        ~Position(){
+            std::cout << "Position: called constructor" << std::endl;
+        }
         int x, y, z;
     };
     struct Statistic
     {
+        Statistic(): level(0), exp(0) {
+            std::cout << "Statistic: called constructor" << std::endl;
+        }
+        ~Statistic(){
+            std::cout << "Statistic: called constructor" << std::endl;
+        }
         int level;
         int exp;
     };

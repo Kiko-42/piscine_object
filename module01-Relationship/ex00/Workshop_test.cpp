@@ -2,14 +2,10 @@
 #include "Worker.hpp"
 #include "Workshop.hpp"
 #include <exception>
-#include <iostream>
-#include <sstream>
-#include <string>
-#include <algorithm>
 
 static void check(bool ok, const char *name)
 {
-    std::cout << (ok ? "[OK] " : "[NG] ") << name << std::endl;
+    testOut << (ok ? "[OK] " : "[NG] ") << name << std::endl;
 }
 
 static bool throwsOnRelease(Workshop &shop, Worker &w)
@@ -20,20 +16,6 @@ static bool throwsOnRelease(Workshop &shop, Worker &w)
         return true;
     }
     return false;
-}
-
-static int countLinesOfWorkDay(Workshop &workshop)
-{
-    std::ostringstream sink;
-    std::streambuf *stdoutBuf = std::cout.rdbuf();  // 今の書き込み先（端末）を覚えておく
-    std::cout.rdbuf(sink.rdbuf()); // 書き込み先を sink に替える
-    try {
-        workshop.executeWorkDay();
-    } catch (const std::exception &) {
-    }
-    std::cout.rdbuf(stdoutBuf); // 端末に戻す
-    std::string out = sink.str();
-    return static_cast<int>(std::count(out.begin(), out.end(), '\n'));
 }
 
 void Workshop_test::runTestWorkshop()
@@ -72,7 +54,7 @@ void Workshop_test::testRegisterWorkerAlreadyExist()
     check(!isThrown, "register 2 回: 例外が出ない");
     check(shop.hasWorker(a), "register 2 回: workshop が worker を持つ");
     check(a.worksAt(shop), "register 2 回: worker が workshop に属する");
-    check(countLinesOfWorkDay(shop) == 1, "register 2 回: 働くのは 1 回だけ");
+    check(shop.countWorkers() == 1, "register 2 回: 登録は 1 人分だけ");
 }
 
 void Workshop_test::testReleaseWorker()
@@ -102,14 +84,23 @@ void Workshop_test::testExecuteWorkDay()
     shop.registerWorker(a);
     shop.registerWorker(b);
     shop.registerWorker(c);
-    check(countLinesOfWorkDay(shop) == 3, "executeWorkDay: 3 人なら 3 行出力");
+    shop.executeWorkDay();
+    check(a.getExp() == 1, "executeWorkDay: 1 人目が 1 回働く");
+    check(b.getExp() == 1, "executeWorkDay: 2 人目が 1 回働く");
+    check(c.getExp() == 1, "executeWorkDay: 3 人目が 1 回働く");
 }
 
 void Workshop_test::testExecuteWorkDayNoWorkers()
 {
     Workshop shop;
+    bool isThrown = false;
 
-    check(countLinesOfWorkDay(shop) == 0, "executeWorkDay: 0 人なら出力なし");
+    try {
+        shop.executeWorkDay();
+    } catch (const std::exception &) {
+        isThrown = true;
+    }
+    check(isThrown, "executeWorkDay: 0 人なら例外");
 }
 
 void Workshop_test::testWorkshopDestroyedFirst()

@@ -2,30 +2,21 @@
 #include "Hammer.hpp"
 #include "Shovel.hpp"
 #include "Worker.hpp"
-#include <algorithm>
 #include <exception>
-#include <iostream>
-#include <sstream>
-#include <string>
 
 static void check(bool ok, const char *name)
 {
-    std::cout << (ok ? "[OK] " : "[NG] ") << name << std::endl;
+    testOut << (ok ? "[OK] " : "[NG] ") << name << std::endl;
 }
 
 static bool throwsOnUse(Worker &w, Tool &t)
 {
-    std::ostringstream sink;
-    std::streambuf *stdoutBuf = std::cout.rdbuf();  // 今の書き込み先（端末）を覚えておく
-    std::cout.rdbuf(sink.rdbuf()); // 書き込み先を sink に替える
-    bool isThrown = false;
     try {
         w.use(t);
     } catch (const std::exception &) {
-        isThrown = true;
+        return true;
     }
-    std::cout.rdbuf(stdoutBuf);
-    return isThrown;
+    return false;
 }
 
 static bool throwsOnRemove(Worker &w, Tool &t)
@@ -117,20 +108,6 @@ void Worker_test::testDestructor()
     check(!throwsOnUse(b, h), "destructor: 破棄された Worker の hammer も渡せる");
 }
 
-static int countLinesOfWorkDay(Workshop &workshop)
-{
-    std::ostringstream sink;
-    std::streambuf *stdoutBuf = std::cout.rdbuf();  // 今の書き込み先（端末）を覚えておく
-    std::cout.rdbuf(sink.rdbuf()); // 書き込み先を sink に替える
-    try {
-        workshop.executeWorkDay();
-    } catch (const std::exception &) {
-    }
-    std::cout.rdbuf(stdoutBuf); // 端末に戻す
-    std::string out = sink.str();
-    return static_cast<int>(std::count(out.begin(), out.end(), '\n'));
-}
-
 void Worker_test::testWorkerDestroyedFirst()
 {
     Workshop shop;
@@ -139,5 +116,5 @@ void Worker_test::testWorkerDestroyedFirst()
 
         shop.registerWorker(a);
     }
-    check(countLinesOfWorkDay(shop) == 0, "~Worker: Workerオブジェクトが破棄されたらworkshopのリストからも破棄される");
+    check(shop.countWorkers() == 0, "~Worker: Workerオブジェクトが破棄されたらworkshopのリストからも破棄される");
 }

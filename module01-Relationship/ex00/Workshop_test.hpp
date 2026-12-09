@@ -1,6 +1,10 @@
 #ifndef WORKSHOP_TEST_HPP
 #define WORKSHOP_TEST_HPP
 
+#include <ostream>
+
+extern std::ostream testOut;
+
 class Workshop_test
 {
 public:
