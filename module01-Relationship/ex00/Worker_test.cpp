@@ -37,6 +37,7 @@ void Worker_test::runWorkerTest()
     testRemoveTool();
     testDestructor();
     testWorkerDestroyedFirst();
+    testToolDestroyedFirst();
 }
 
 void Worker_test::testUse()
@@ -117,4 +118,19 @@ void Worker_test::testWorkerDestroyedFirst()
         shop.registerWorker(a);
     }
     check(shop.countWorkers() == 0, "~Worker: Workerオブジェクトが破棄されたらworkshopのリストからも破棄される");
+}
+
+void Worker_test::testToolDestroyedFirst()
+{
+    Worker *a = new Worker();
+    Shovel *s = new Shovel();
+    Hammer h;
+
+    a->giveTool(*s);
+    a->giveTool(h);
+    check(a->countTools() == 2, "~Tool: 破棄の前、持ち主は道具を 2 つ持っている");
+    delete s;
+    check(a->countTools() == 1, "~Tool: 破棄された道具は持ち主のリストから外れる");
+    check(!throwsOnUse(*a, h), "~Tool: 道具が破棄されても、持ち主は残りの道具を使える");
+    delete a;
 }

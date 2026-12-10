@@ -2,10 +2,11 @@
 #define WORKER_HPP
 
 #include "Workshop.hpp"
-#include "Tool.hpp"
 #include <iostream>
 #include <vector>
 #include <set>
+
+class Tool;
 
 typedef std::vector<Tool *> Tools;
 typedef std::set<Workshop *> Workshops;
@@ -24,6 +25,7 @@ public:
     void work();
     bool worksAt(Workshop &workshop) const;
     int getExp() const;
+    size_t countTools() const;
 private:
     Worker(const Worker&);
     Worker& operator=(const Worker&);

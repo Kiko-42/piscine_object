@@ -1,4 +1,5 @@
 #include "Worker.hpp"
+#include "Tool.hpp"
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>
@@ -74,4 +75,9 @@ bool Worker::worksAt(Workshop &workshop) const
 int Worker::getExp() const
 {
     return stat.exp;
+}
+
+size_t Worker::countTools() const
+{
+    return tools.size();
 }

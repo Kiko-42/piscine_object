@@ -1,10 +1,10 @@
 #ifndef TOOL_HPP
 #define TOOL_HPP
 
+#include "Worker.hpp"
 #include <stddef.h>
 #include <iostream>
 
-class Worker;
 
 class Tool
 {
@@ -16,6 +16,10 @@ public:
     };
     virtual ~Tool(){
         std::cout << "Tool: called destructor" << std::endl;
+        if (user)
+        {
+            user->removeTool(*this);
+        }
     };
 
     virtual void use() = 0;
