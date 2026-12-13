@@ -2,7 +2,7 @@
 #define TOOL_HPP
 
 #include "Worker.hpp"
-#include <stddef.h>
+#include <cstddef>
 #include <iostream>
 
 
